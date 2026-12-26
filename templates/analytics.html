@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Performance Analytics</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 5%;
+        }
+
+        .header-content {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: #e0e7ff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h2 {
+            color: #172554;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+        }
+
+        /* ANALYTICS CARDS */
+
+        .card {
+            background: white;
+            padding: 28px;
+            margin: 25px 0;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .card h2 {
+            color: #172554;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* CHARTS */
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 400px;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #2457c5;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .empty {
+            color: #64748b;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* NAVIGATION */
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0;
+        }
+
+        .navigation a {
+            display: inline-block;
+            text-decoration: none;
+            background: #2457c5;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .navigation a:hover {
+            background: #173f99;
+        }
+
+        .logout {
+            background: #dc2626 !important;
+        }
+
+        .logout:hover {
+            background: #b91c1c !important;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .container {
+                margin-top: 25px;
+            }
+
+            .page-heading h2 {
+                font-size: 23px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .chart-container {
+                height: 280px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="header-content">
+
+            <h1>Adaptive AI Quiz Generator</h1>
+
+            <nav>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/quiz_history">Quiz History</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- PAGE HEADING -->
+
+        <section class="page-heading">
+
+            <h2>Performance Analytics</h2>
+
+            <p>
+                Analyze your progress and identify areas for improvement.
+            </p>
+
+        </section>
+
+
+        <!-- SCORE PROGRESS CHART -->
+
+        <section class="card">
+
+            <h2>Score Progress</h2>
+
+            {% if score_data %}
+
+                <div class="chart-container">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    No score data available. Complete a quiz to see your progress.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- DIFFICULTY PERFORMANCE -->
+
+        <section class="card">
+
+            <h2>Difficulty-wise Performance</h2>
+
+            {% if difficulty_data %}
+
+                <div class="chart-container">
+                    <canvas id="difficultyChart"></canvas>
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    No difficulty data available.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- TOPIC PERFORMANCE -->
+
+        <section class="card">
+
+            <h2>Topic-wise Performance</h2>
+
+            {% if topic_data %}
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Topic</th>
+                                <th>Average Percentage</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for topic, average in topic_data %}
+
+                                <tr>
+                                    <td>{{ topic }}</td>
+
+                                    <td>
+                                        {{ "%.2f"|format(average) }}%
+                                    </td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="empty">
+                    No topic data available.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- NAVIGATION -->
+
+        <section class="navigation">
+
+            <a href="/">Home</a>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/history">Quiz History</a>
+
+            <a href="/logout" class="logout">Logout</a>
+
+        </section>
+
+    </main>
+
+
+    <!-- CHART DATA -->
+
+    <script>
+
+        const scoreLabels = [
+            {% for score, date in score_data %}
+                {{ loop.index }},
+            {% endfor %}
+        ];
+
+        const scoreValues = [
+            {% for score, date in score_data %}
+                {{ score }},
+            {% endfor %}
+        ];
+
+        const difficultyLabels = [
+            {% for difficulty, average in difficulty_data %}
+                {{ difficulty|tojson }},
+            {% endfor %}
+        ];
+
+        const difficultyValues = [
+            {% for difficulty, average in difficulty_data %}
+                {{ average|float }},
+            {% endfor %}
+        ];
+
+    </script>
+
+
+    <!-- EXTERNAL JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+
+</body>
+</html>

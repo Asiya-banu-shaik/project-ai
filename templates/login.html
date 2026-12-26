@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0e7ff, #f3f6fc, #dbeafe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 38px;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(15, 23, 42, 0.12);
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            background: #eff6ff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 18px;
+            font-size: 35px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #172554;
+            margin: 0 0 10px;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #334155;
+            font-size: 14px;
+            margin: 17px 0 8px;
+        }
+
+        input[type="email"],
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #ffffff;
+            color: #1e293b;
+            transition: 0.2s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2457c5;
+            box-shadow: 0 0 0 3px rgba(36, 87, 197, 0.12);
+        }
+
+        .show-password {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 13px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .show-password input {
+            width: auto;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .show-password label {
+            margin: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 24px;
+            background: linear-gradient(135deg, #2457c5, #1e40af);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        button:hover {
+            background: #173f99;
+            transform: translateY(-1px);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .message {
+            text-align: center;
+            color: #dc2626;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            padding: 10px;
+            border-radius: 7px;
+            font-size: 14px;
+            margin-top: 18px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        a {
+            color: #2457c5;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-text {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 450px) {
+            .container {
+                padding: 25px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">📚</div>
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to continue your learning journey.
+        </p>
+
+        <form method="POST" action="/login">
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+            <div class="show-password">
+
+                <input
+                    type="checkbox"
+                    id="showPassword"
+                    onchange="togglePassword()"
+                >
+
+                <label for="showPassword">Show Password</label>
+
+            </div>
+
+            <button type="submit">Login</button>
+
+        </form>
+
+        <p class="forgot-password">
+            <a href="/forgot_password">Forgot Password?</a>
+        </p>
+
+        {% if message %}
+            <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <p class="register-link">
+            Don't have an account?
+            <a href="/register">Create Account</a>
+        </p>
+
+        <p class="footer-text">
+            Adaptive AI Quiz Generator
+        </p>
+
+    </div>
+
+    <script>
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const checkbox = document.getElementById("showPassword");
+
+            password.type = checkbox.checked ? "text" : "password";
+
+        }
+    </script>
+
+</body>
+</html>

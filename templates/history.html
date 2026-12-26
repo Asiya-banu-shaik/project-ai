@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz History | Adaptive AI Quiz Generator</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        /* HEADER */
+
+        header {
+            background: linear-gradient(135deg, #172554, #2457c5);
+            color: white;
+            padding: 22px 5%;
+        }
+
+        .header-content {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h1 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav a {
+            color: #e0e7ff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: white;
+        }
+
+        /* MAIN CONTAINER */
+
+        .container {
+            max-width: 1150px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+        }
+
+        /* PAGE HEADING */
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h2 {
+            color: #172554;
+            font-size: 28px;
+            margin: 0 0 10px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 15px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .heading-icon {
+            font-size: 25px;
+            margin-right: 8px;
+        }
+
+        /* TABLE */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            text-align: center;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #2457c5;
+            color: white;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            transition: background 0.2s;
+        }
+
+        tbody tr:hover {
+            background: #eff6ff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td {
+            color: #334155;
+        }
+
+        .difficulty {
+            font-weight: bold;
+            color: #2457c5;
+        }
+
+        .percentage {
+            font-weight: bold;
+            color: #15803d;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        /* NAVIGATION BUTTONS */
+
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 13px;
+            margin-top: 30px;
+        }
+
+        .navigation a {
+            display: inline-block;
+            padding: 12px 21px;
+            background: #2457c5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .navigation a:hover {
+            background: #173f99;
+            transform: translateY(-2px);
+        }
+
+        .logout {
+            background: #dc2626 !important;
+        }
+
+        .logout:hover {
+            background: #b91c1c !important;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 700px) {
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .container {
+                margin: 20px 12px;
+                padding: 20px 14px;
+            }
+
+            .page-heading h2 {
+                font-size: 23px;
+            }
+
+            .page-heading p {
+                font-size: 14px;
+            }
+
+            .navigation a {
+                padding: 11px 15px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="header-content">
+
+            <h1>Adaptive AI Quiz Generator</h1>
+
+            <nav>
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/quiz_history">Quiz History</a>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <section class="page-heading">
+
+            <h2>
+                <span class="heading-icon">📚</span>
+                Quiz History
+            </h2>
+
+            <p>
+                Review your previous quiz attempts and track your learning progress.
+            </p>
+
+        </section>
+
+        <!-- HISTORY TABLE -->
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Topic</th>
+                        <th>Difficulty</th>
+                        <th>Score</th>
+                        <th>Total</th>
+                        <th>Percentage</th>
+                        <th>Completed At</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for quiz in history %}
+
+                    <tr>
+
+                        <td>{{ quiz.id }}</td>
+
+                        <td>{{ quiz.topic }}</td>
+
+                        <td class="difficulty">
+                            {{ quiz.difficulty }}
+                        </td>
+
+                        <td>{{ quiz.score }}</td>
+
+                        <td>{{ quiz.total }}</td>
+
+                        <td class="percentage">
+                            {{ quiz.percentage }}%
+                        </td>
+
+                        <td>{{ quiz.completed_at }}</td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="7" class="empty">
+                            📋 No quiz history available. Complete your first quiz!
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <section class="navigation">
+
+            <a href="/">Home</a>
+
+            <a href="/dashboard">Dashboard</a>
+
+            <a href="/analytics">Analytics</a>
+
+            <a href="/logout" class="logout">Logout</a>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

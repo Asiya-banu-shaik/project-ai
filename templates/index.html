@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adaptive AI Quiz Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-content">
+
+            <h1>Adaptive AI Quiz Generator</h1>
+
+            <nav class="main-nav">
+                <a href="/">Home</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/analytics">Analytics</a>
+                <a href="/quiz_history">Quiz History</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- User Section -->
+    <section class="user-section">
+        <span>
+            Welcome, {{ session.get('user_name', 'User') }}!
+        </span>
+
+        <a href="/logout">Logout</a>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <h2>Learn. Practice. Improve.</h2>
+
+            <p>
+                Strengthen your technical knowledge with personalized
+                quizzes. Challenge yourself, improve your performance
+                and track your learning journey.
+            </p>
+
+        </section>
+
+        <!-- Quiz Creation Card -->
+        <section class="quiz-controls">
+
+            <h2>Create Your Quiz</h2>
+
+            <p class="quiz-description">
+                Customize your quiz and start learning today.
+            </p>
+
+            <div class="form-group">
+
+                <label for="topic">Select Subject</label>
+
+                <select id="topic">
+                    <option value="">Select a Topic</option>
+                    <option value="HTML">HTML</option>
+                    <option value="CSS">CSS</option>
+                    <option value="JavaScript">JavaScript</option>
+                    <option value="Java">Java</option>
+                    <option value="Python">Python</option>
+                    <option value="C++">C++</option>
+                    <option value="DSA">DSA</option>
+                    <option value="Computer Networks">Computer Networks</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="difficulty">Select Difficulty</label>
+
+                <select id="difficulty">
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="number">Number of Questions</label>
+
+                <input
+                    type="number"
+                    id="number"
+                    value="5"
+                    min="1"
+                    max="10"
+                >
+
+            </div>
+
+            <button onclick="generateQuiz()">
+                Generate Quiz
+            </button>
+
+        </section>
+
+        <!-- Quiz Results -->
+        <section id="result" class="quiz-result"></section>
+
+    </main>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
