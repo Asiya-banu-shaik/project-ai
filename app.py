@@ -1395,12 +1395,34 @@ def generate_quiz():
     data = request.get_json(silent=True) or {}
 
     topic = str(data.get("topic", "")).strip()
+
+    if not topic:
+        return jsonify({
+            "error": "Please enter a quiz topic."
+        }), 400
+
+    if len(topic) > 100:
+        return jsonify({
+            "error": "Topic must not exceed 100 characters."
+        }), 400
+
     difficulty = str(data.get("difficulty", "Easy")).strip()
 
-    try:
-        number = int(data.get("number", 5))
-    except (TypeError, ValueError):
+    raw_number = data.get("number", 5)
+
+    if isinstance(raw_number, bool):
         return jsonify({"error": "Invalid question count"}), 400
+
+    try:
+        number = int(raw_number)
+
+        if str(raw_number).strip() != str(number):
+            raise ValueError
+
+    except (TypeError, ValueError):
+        return jsonify({
+            "error": "Question count must be a whole number."
+        }), 400
 
     topic_key = next(
         (key for key in quiz_questions if key.lower() == topic.lower()),

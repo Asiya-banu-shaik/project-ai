@@ -38,19 +38,36 @@ async function generateQuiz() {
 
     const topic = document.getElementById("topic").value.trim();
     const difficulty = document.getElementById("difficulty").value;
+    const allowedDifficulties = ["Easy", "Medium", "Hard"];
+
+if (!allowedDifficulties.includes(difficulty)) {
+    result.textContent = "Please select a valid difficulty.";
+    return;
+}
     const number = document.getElementById("number").value;
 
     const result = document.getElementById("result");
 
-    if (!topic) {
-        result.textContent = "Please enter a quiz topic.";
-        return;
-    }
+   if (!topic) {
+    result.textContent = "Please enter a quiz topic.";
+    return;
+}
 
-    if (!number || Number(number) < 1 || Number(number) > 10) {
-        result.textContent = "Choose between 1 and 10 questions.";
-        return;
-    }
+if (topic.length > 100) {
+    result.textContent = "Topic must not exceed 100 characters.";
+    return;
+}
+
+   const questionCount = Number(number);
+
+if (
+    !Number.isInteger(questionCount) ||
+    questionCount < 1 ||
+    questionCount > 10
+) {
+    result.textContent = "Choose a whole number between 1 and 10.";
+    return;
+}
 
     result.textContent = "Generating quiz...";
 
@@ -69,7 +86,7 @@ async function generateQuiz() {
             body: JSON.stringify({
                 topic: topic,
                 difficulty: difficulty,
-                number: number
+                number: questionCount
             })
 
         });
