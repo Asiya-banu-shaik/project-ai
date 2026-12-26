@@ -1,4 +1,7 @@
 import os
+
+
+import re
 import random
 import sqlite3
 import smtplib
@@ -24,6 +27,7 @@ from werkzeug.security import (
     generate_password_hash,
     check_password_hash
 )
+from flask_wtf.csrf import CSRFProtect
 
 # --------------------------------
 # LOAD ENVIRONMENT VARIABLES
@@ -36,11 +40,18 @@ load_dotenv()
 # --------------------------------
 
 app = Flask(__name__)
+csrf = CSRFProtect(app)
+
+
 
 app.secret_key = os.getenv("SECRET_KEY")
 
 if not app.secret_key:
     raise RuntimeError("SECRET_KEY is missing. Check your .env file.")
+
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SECURE"] = False
 # --------------------------------
 # EMAIL CONFIGURATION
 # --------------------------------

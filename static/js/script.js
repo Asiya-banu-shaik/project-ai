@@ -61,9 +61,11 @@ async function generateQuiz() {
             method: "POST",
 
             headers: {
-                "Content-Type": "application/json"
-            },
-
+    "Content-Type": "application/json",
+    "X-CSRFToken": document.querySelector(
+        'meta[name="csrf-token"]'
+    ).getAttribute("content")
+},
             body: JSON.stringify({
                 topic: topic,
                 difficulty: difficulty,
@@ -278,8 +280,11 @@ async function submitQuiz() {
             method: "POST",
 
             headers: {
-                "Content-Type": "application/json"
-            },
+    "Content-Type": "application/json",
+    "X-CSRFToken": document.querySelector(
+        'meta[name="csrf-token"]'
+    ).getAttribute("content")
+},
 
             body: JSON.stringify({
                 answers: answers
