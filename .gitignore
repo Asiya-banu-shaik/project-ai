@@ -178,7 +178,11 @@ cython_debug/
 #  exclude from AI features like autocomplete and code analysis. Recommended for sensitive data
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
-.cursorindexingignore# Project database and recovery backups
+.cursorindexingignore
+.env
+venv/
+__pycache__/
+# Project database and recovery backups
 quiz_history.db
 recovery_snapshot/
 db_backup/
