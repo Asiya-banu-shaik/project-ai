@@ -38,7 +38,10 @@
             Welcome, {{ session.get('user_name', 'User') }}!
         </span>
 
-        <a href="/logout">Logout</a>
+        <form action="/logout" method="POST">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Logout</button>
+</form>
 
     </section>
 

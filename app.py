@@ -1,7 +1,7 @@
-import os
-
-
 import re
+
+
+import os
 import random
 import sqlite3
 import smtplib
@@ -17,6 +17,8 @@ from itsdangerous import (
     SignatureExpired,
     BadSignature
 )
+from flask_limiter import Limiter
+from flask_limiter.util import get_remote_address
 
 from flask import (
     Flask, render_template, request, jsonify,
@@ -41,6 +43,12 @@ load_dotenv()
 
 app = Flask(__name__)
 csrf = CSRFProtect(app)
+limiter = Limiter(
+    get_remote_address,
+    app=app,
+    default_limits=[],
+    storage_uri="memory://"
+)
 
 
 
@@ -51,7 +59,7 @@ if not app.secret_key:
 
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
-app.config["SESSION_COOKIE_SECURE"] = False
+app.config["SESSION_COOKIE_SECURE"] =False
 # --------------------------------
 # EMAIL CONFIGURATION
 # --------------------------------
@@ -1710,15 +1718,38 @@ def register():
         password = request.form.get("password", "")
         confirm_password = request.form.get("confirm_password", "")
 
-        # CHECK PASSWORD LENGTH
-        if len(password) < 8:
+        # NAME VALIDATION
+        if not name:
+            message = "Please enter your name."
+
+        elif len(name) > 50:
+            message = "Name must not exceed 50 characters."
+
+        # EMAIL VALIDATION
+        elif not email:
+            message = "Please enter your email."
+
+        elif len(email) > 254:
+            message = "Email is too long."
+
+        elif not re.fullmatch(
+            r"[^@\s]+@[^@\s]+\.[^@\s]+",
+            email
+        ):
+            message = "Please enter a valid email address."
+
+        # PASSWORD VALIDATION
+        elif len(password) < 8:
             message = "Password must contain at least 8 characters."
 
-        # CHECK PASSWORD CONFIRMATION
+        elif len(password) > 128:
+            message = "Password must not exceed 128 characters."
+
         elif password != confirm_password:
             message = "Passwords do not match!"
 
         else:
+
             conn = get_db_connection()
 
             existing_user = conn.execute(
@@ -1727,9 +1758,11 @@ def register():
             ).fetchone()
 
             if existing_user:
+
                 message = "Email is already registered."
 
             else:
+
                 hashed_password = generate_password_hash(password)
 
                 conn.execute("""
@@ -1738,6 +1771,7 @@ def register():
                 """, (name, email, hashed_password))
 
                 conn.commit()
+
                 message = "Registration successful!"
 
             conn.close()
@@ -1747,6 +1781,7 @@ def register():
         message=message
     )
 @app.route("/login", methods=["GET", "POST"])
+@limiter.limit("5 per minute")
 def login():
 
     message = ""
@@ -1785,12 +1820,10 @@ def login():
 
 @app.route("/forgot_password", methods=["GET", "POST"])
 def forgot_password():
-    print("FORGOT PASSWORD ROUTE OPENED")
 
     message = ""
 
     if request.method == "POST":
-        print("POST REQUEST RECEIVED")
 
         email = request.form.get("email", "").strip().lower()
 
@@ -1800,13 +1833,11 @@ def forgot_password():
             "SELECT id FROM users WHERE email = ?",
             (email,)
         ).fetchone()
-        print("DEBUG:EMAIL ENTERED:",email)
-        print("DEBUG: USER FOUND:", user is not None)
 
         conn.close()
 
         if user:
-            print("USER FOUND:",email)
+
             try:
                 token = serializer.dumps(
                     email,
@@ -1820,11 +1851,11 @@ def forgot_password():
                 )
 
                 send_reset_email(email, reset_link)
-                print("EMAIL SENT SUCCESSFULLY TO:",email)
 
-            except Exception as e:
-                print("EMAIL SENDING FAILED:",repr(e))
-                app.logger.exception("Password reset email failed")
+            except Exception:
+                app.logger.exception(
+                    "Password reset email failed"
+                )
 
         message = (
             "If an account exists with that email, "
@@ -1872,6 +1903,8 @@ def reset_password(token):
 
         if len(password) < 8:
             message = "Password must contain at least 8 characters."
+        elif len(password) > 128:
+            message = "Password must not exceed 128 characters."
 
         elif password != confirm_password:
             message = "Passwords do not match."
@@ -1901,13 +1934,13 @@ def reset_password(token):
 # LOGOUT
 # --------------------------------
 
-@app.route("/logout")
+@app.route("/logout", methods=["POST"])
+@login_required
 def logout():
 
     session.clear()
 
     return redirect("/login")
-
 
 # --------------------------------
 # LOGIN REQUIRED
@@ -1924,17 +1957,8 @@ def login_required(func):
         return func(*args, **kwargs)
 
     return wrapper
-def login_required(func):
-    @wraps(func)
-    def wrapper(*args, **kwargs):
 
-        if "user_id" not in session:
-            return redirect("/login")
-
-        return func(*args, **kwargs)
-
-    return wrapper
 
 if __name__ == "__main__":
     init_db()
-    app.run(debug=True)
+    app.run(debug=False)
