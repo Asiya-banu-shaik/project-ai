@@ -1,114 +1,144 @@
-Project AI – Adaptive AI Quiz Generator
+Adaptive AI Quiz Generator
 
-
+A web-based adaptive quiz application built using Python, Flask, JavaScript, and SQLite.
 
 About the Project
 
+The Adaptive AI Quiz Generator is a web application that helps users improve their technical knowledge through interactive quizzes.
 
+Users can select topics, choose difficulty levels, customize the number of questions, and track their learning progress.
 
-The Adaptive AI Quiz Generator is a web-based quiz application built using Python and Flask. It allows users to take quizzes on different programming and technical topics, view their scores, and improve their knowledge through adaptive difficulty levels.
-
-
-
-The application uses a locally stored question bank.
-
-
+The application uses a locally stored question bank and an adaptive difficulty mechanism that adjusts quiz difficulty according to the user's performance.
 
 Technologies Used
 
-
-
-\- Python
-
-\- Flask
-
-\- HTML5
-
-\- CSS3
-
-\- JavaScript
-
-\- SQLite
-
-\- Chart.js
-
-\- Git and GitHub
-
-
+- Python
+- Flask
+- HTML5
+- CSS3
+- JavaScript
+- SQLite
+- Chart.js
+- Git and GitHub
 
 Features
 
+User Authentication
 
+- User registration and login
+- Password hashing
+- Password reset functionality
+- User-specific quiz history
+- Secure logout
 
-\- User registration and login
+Quiz Management
 
-\- User-specific quiz history
+- Multiple technical quiz topics
+- Easy, Medium, and Hard difficulty levels
+- Customizable question count
+- Automatic score calculation
+- Correct answers and explanations
 
-\- Multiple quiz topics
+Adaptive Learning
 
-\- Easy, Medium, and Hard difficulty levels
+- Difficulty increases when performance is strong.
+- Difficulty decreases when performance is low.
+- Helps users gradually improve their knowledge.
 
-\- Customizable number of questions
+Dashboard and Analytics
 
-\- Automatic score calculation
+- Total quizzes completed
+- Average quiz percentage
+- Highest quiz percentage
+- Recent quiz attempts
+- Performance charts using Chart.js
+- Individual quiz history
 
-\- Correct answers and explanations
+Security
 
-\- Adaptive difficulty based on quiz performance
+- CSRF protection
+- Login rate limiting
+- Password hashing
+- Input validation
+- SQL injection protection
+- Session management
 
-\- Dashboard with quiz statistics
+Supported Quiz Topics
 
-\- Quiz history
-
-\- Analytics with charts
-
-\- Logout functionality
-
-
+- HTML
+- CSS
+- JavaScript
+- Java
+- Python
+- C++
+- Data Structures and Algorithms (DSA)
+- Computer Networks
 
 How to Run the Project
 
+1. Install Python
 
+Install Python on your computer.
 
-1\. Install Python.
+2. Clone the Repository
 
+git clone YOUR_GITHUB_REPOSITORY_URL
 
+3. Open the Project Folder
 
-2\. Open the project folder in PowerShell.
+cd project-ai
 
+4. Create a Virtual Environment
 
+python -m venv venv
 
-3\. Activate the virtual environment.
+5. Activate the Virtual Environment
 
+Windows PowerShell:
 
+.\venv\Scripts\Activate.ps1
 
-4\. Install the required packages:
+6. Install Dependencies
 
-&#x20;  
+python -m pip install -r requirements.txt
 
-&#x20;  "python -m pip install -r requirements.txt"
+7. Configure Environment Variables
 
+Create a ".env" file and configure the required environment variables, including a secure "SECRET_KEY".
 
+Never upload your ".env" file to GitHub.
 
-5\. Start the Flask application:
+8. Run the Application
 
-&#x20;  
+python app.py
 
-&#x20;  "python app.py"
+9. Open in Browser
 
+Visit:
 
-
-6\. Open your browser and visit:
-
-&#x20;  
-
-&#x20;  "http://127.0.0.1:5000"
-
-
+http://127.0.0.1:5000
 
 Project Purpose
 
+This project demonstrates practical knowledge of:
 
+- Python programming
+- Flask web development
+- Database management using SQLite
+- User authentication and authorization
+- Frontend and backend validation
+- Secure web application development
+- Data visualization
+- Adaptive learning logic
 
-This project demonstrates web development, Python programming, database management, user authentication, and adaptive quiz functionality.
+Future Enhancements
 
+- AI-powered question generation
+- More quiz topics and questions
+- Advanced performance analysis
+- Improved user interface
+- Cloud deployment
+
+Developer
+
+Developed as an MCA academic and portfolio project.
