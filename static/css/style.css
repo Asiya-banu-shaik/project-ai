@@ -100,12 +100,14 @@ body {
 ============================== */
 
 .container {
-    max-width: 1000px;
-    margin: 25px auto 50px;
+    max-width: 1050px;
+    width: calc(100% - 30px);
+    margin: 30px auto 50px;
     padding: 35px;
-    background: white;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(15, 23, 42, 0.06);
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
 }
 
 /* ==============================
@@ -142,12 +144,13 @@ body {
 .quiz-controls {
     display: flex;
     flex-direction: column;
-    gap: 13px;
-    padding: 28px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    margin-bottom: 25px;
+    gap: 15px;
+    padding: 30px;
+    background: #f8faff;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    box-shadow: 0 3px 12px rgba(37, 99, 235, 0.04);
 }
 
 .quiz-controls h2 {
@@ -176,13 +179,18 @@ body {
 input,
 select {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     border: 1px solid #cbd5e1;
-    border-radius: 7px;
+    border-radius: 9px;
     font-size: 15px;
-    background: white;
+    background: #ffffff;
     color: #1e293b;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: all 0.2s ease;
+}
+
+input:hover,
+select:hover {
+    border-color: #93c5fd;
 }
 
 input:focus,
@@ -241,12 +249,17 @@ button:active {
 ============================== */
 
 .question-card {
-    padding: 22px;
-    margin: 20px 0;
+    padding: 24px;
+    margin: 22px 0;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    border: 1px solid #dbeafe;
+    border-radius: 13px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    transition: box-shadow 0.2s ease;
+}
+
+.question-card:hover {
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.09);
 }
 
 .question-card h3 {
@@ -288,11 +301,12 @@ button:active {
 
 .score-card {
     text-align: center;
-    background: #eff6ff;
-    padding: 28px;
-    border-radius: 12px;
-    margin: 25px 0;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    padding: 32px;
+    border-radius: 15px;
+    margin: 28px 0;
     border: 1px solid #bfdbfe;
+    box-shadow: 0 5px 18px rgba(37, 99, 235, 0.07);
 }
 
 .score-number {
@@ -369,11 +383,11 @@ button:active {
         font-size: 13px;
     }
 
-    .container {
-        margin: 15px;
-        padding: 18px;
-    }
-
+   .container {
+    width: calc(100% - 24px);
+    margin: 12px auto 25px;
+    padding: 20px;
+}
     .welcome-section h2 {
         font-size: 24px;
     }
@@ -431,12 +445,17 @@ button:active {
     }
 }
 button.logout {
-    padding: 16px 32px !important;
-    min-width: 130px;
-    min-height: 48px;
-    font-size: 18px !important;
+    padding: 13px 24px;
+    min-width: 120px;
+    min-height: 45px;
+    font-size: 15px;
     font-weight: bold;
     border-radius: 8px;
-    background-color: #dc3545;
+    background: #dc3545;
     color: white;
+}
+
+button.logout:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
 }
