@@ -115,8 +115,7 @@ Adaptive Quiz Generator
 # --------------------------------
 # DATABASE
 # --------------------------------
-
-DATABASE = "quiz_history.db"
+DATABASE = os.getenv("DATABASE_PATH", "quiz_history.db")
 
 
 # --------------------------------
@@ -1320,7 +1319,8 @@ quiz_questions = {
 # --------------------------------
 
 def get_db_connection():
-    
+    os.makedirs(os.path.dirname(DATABASE) or ".", exist_ok=True)
+
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     return conn
@@ -1959,6 +1959,9 @@ def login_required(func):
     return wrapper
 
 
+# Initialize database when the application starts
+init_db()
+
+
 if __name__ == "__main__":
-    init_db()
     app.run(host="0.0.0.0", port=5000, debug=False)
