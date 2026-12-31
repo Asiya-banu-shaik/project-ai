@@ -315,19 +315,17 @@
                         </thead>
 
                         <tbody>
+{% for row in topic_data %}
 
-                            {% for topic, average in topic_data %}
+    <tr>
+        <td>{{ row.topic }}</td>
 
-                                <tr>
-                                    <td>{{ topic }}</td>
+        <td>
+            {{ "%.2f"|format(row.average_percentage) }}%
+        </td>
+    </tr>
 
-                                    <td>
-                                        {{ "%.2f"|format(average) }}%
-                                    </td>
-                                </tr>
-
-                            {% endfor %}
-
+{% endfor %}
                         </tbody>
 
                     </table>
@@ -370,27 +368,27 @@
     <script>
 
         const scoreLabels = [
-            {% for score, date in score_data %}
+            {% for row in score_data %}
                 {{ loop.index }},
             {% endfor %}
         ];
 
         const scoreValues = [
-            {% for score, date in score_data %}
-                {{ score }},
+            {% for row in score_data %}
+                {{ row.percentage }},
             {% endfor %}
         ];
 
         const difficultyLabels = [
-            {% for difficulty, average in difficulty_data %}
-                {{ difficulty|tojson }},
+            {% for row in difficulty_data %}
+                {{ row.difficulty|tojson }},
             {% endfor %}
         ];
 
         const difficultyValues = [
-            {% for difficulty, average in difficulty_data %}
-                {{ average|float }},
-            {% endfor %}
+            {% for row in difficulty_data %}
+    {{ row.average_percentage|float }},
+{% endfor %}
         ];
 
     </script>
